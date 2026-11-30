@@ -3902,3 +3902,7 @@ Step 5
 
 The screen adjusted into one col
 mun which suits a phone's view better.
+
+
+
+**Lab 06-04**
