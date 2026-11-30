@@ -12,14 +12,20 @@ function requireEnv(name: string): string {
  
 const db = await getDb();
  
-export const auth = betterAuth({ //is the configuration of betterauth object that will be used in other files 
-  
+export const auth = betterAuth({
   baseURL: requireEnv("BETTER_AUTH_URL"),
   secret: requireEnv("BETTER_AUTH_SECRET"),
   trustedOrigins: [requireEnv("CLIENT_ORIGIN")],
   database: mongodbAdapter(db),
   emailAndPassword: { enabled: true },
-   plugins: [                                           // new
+  socialProviders: {
+    google: {
+      clientId: requireEnv("GOOGLE_CLIENT_ID"),
+      clientSecret: requireEnv("GOOGLE_CLIENT_SECRET"),
+    },
+  },
+  plugins: [
+                                       // new
     admin({
       ac,
       roles,

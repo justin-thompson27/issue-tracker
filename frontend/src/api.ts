@@ -83,3 +83,23 @@ export function setStatus(id: string, status: Status): Promise<Issue> {
 export async function deleteIssue(id: string): Promise<void> {
   await send(`/issues/${id}`, { method: 'DELETE' }) //delete returns nothing because the server doesn't send anything back with the 204 
 }
+
+
+export type SearchParams = {
+  q?: string
+  status?: Status
+  priority?: Issue['priority']
+  sort?: 'createdOn' | '-createdOn'
+  page?: number
+  limit?: number
+}
+ 
+// Only the filters that have a value go into the address, for example /issues?status=open&page=2
+export function searchIssues(params: SearchParams): Promise<Issue[]> {
+  const query = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== '') query.set(key, String(value))
+  }
+  const text = query.toString()
+  return getJson(text ? `/issues?${text}` : '/issues', z.array(issueSchema))
+}

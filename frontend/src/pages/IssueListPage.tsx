@@ -3,8 +3,9 @@ import { ApiError, createIssue, deleteIssue, listIssues, setStatus } from '../ap
 import type { IssueDraft } from '../api'
 import { AddIssueForm } from '../components/AddIssueForm'
 import { IssueList } from '../components/IssueList'
+import { notify } from '../lib/notify.ts'
 import type { Issue, Status } from '../types'
- 
+
 type LoadState =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
@@ -18,9 +19,21 @@ function messageFor(err: unknown): string {
  
 type IssueListPageProps = {
   onSelect?: (id: string) => void
+  onUnauthorized?: () => void
+  canCreate?: boolean
+  canChangeStatus?: boolean
+  canDelete?: boolean
 }
+
  //A "page" in this project is the component a route draws, and it owns the loading of its own data. It lives in src/pages. The card and the list are pieces: they live in src/components, stay simple, and only draw what they are handed 
-export function IssueListPage({ onSelect }: IssueListPageProps) {
+export function IssueListPage({
+  onSelect,
+  onUnauthorized,
+  canCreate = true,
+  canChangeStatus = true,
+  canDelete = true,
+}: IssueListPageProps) {
+
   const [state, setState] = useState<LoadState>({ kind: 'loading' })
   const [actionError, setActionError] = useState<string | null>(null)
  
@@ -31,7 +44,12 @@ export function IssueListPage({ onSelect }: IssueListPageProps) {
         const issues = await listIssues()  //lists issues that have been parse to the schema and returns an array of issues if they all pass the schema check otherwise it will throw an error
         if (!ignore) setState({ kind: 'loaded', issues }) //if ignore is false  then the state will be set to loaded and loaded takes an array of issues as a parameter 
       } catch (err) {
-        if (!ignore) setState({ kind: 'error', message: messageFor(err) }) //if ignore is true then it returns otherwise if a error is thrown the stat becomes error which takes a parameter of message which will be the api error message other it will default to "could not reach the server" if the error is not an instance of ApiError
+        if (ignore) return
+         if (err instanceof ApiError && err.status === 401 && onUnauthorized) {
+          onUnauthorized()
+          return
+        }
+        setState({ kind: 'error', message: messageFor(err) }) //if ignore is true then it returns otherwise if a error is thrown the stat becomes error which takes a parameter of message which will be the api error message other it will default to "could not reach the server" if the error is not an instance of ApiError
         //when we use the send function for api.ts it can throw the APIerror if the request fails and the error will be caught here and the message will be displayed to the user
       }
     }
@@ -39,7 +57,7 @@ export function IssueListPage({ onSelect }: IssueListPageProps) {
     return () => {
       ignore = true
     } // once this it set to true the code in load will stop before it can set the state to loaded or error because the component has been unmounted 
-  }, []) //since the array is empty this effect will only run once when the component is mounted and not again when it is updated or unmounts (is removed from the screen).
+  }, [onUnauthorized]) //since the array is empty this effect will only run once when the component is mounted and not again when it is updated or unmounts (is removed from the screen).
  
  
   function replaceIssues(change: (issues: Issue[]) => Issue[]) {
@@ -48,37 +66,53 @@ export function IssueListPage({ onSelect }: IssueListPageProps) {
     )
   }
  
-  async function handleAdd(draft: IssueDraft) {
+   function failAction(err: unknown) {
+    if (err instanceof ApiError && err.status === 401 && onUnauthorized) {
+      onUnauthorized()
+      return
+    }
+    setActionError(messageFor(err))
+  }
+
+   async function handleAdd(draft: IssueDraft) {
     const created = await createIssue(draft)
     replaceIssues((issues) => [...issues, created])
+    notify('Issue added')
   }
+ 
+
  
   async function handleStatusChange(id: string, status: Status) {
     setActionError(null)
     try {
       const updated = await setStatus(id, status)
       replaceIssues((issues) => issues.map((i) => (i._id === id ? updated : i)))
+      notify('Status updated')
     } catch (err) {
-      setActionError(messageFor(err))
+      failAction(err)
     }
   }
+
  
-  async function handleDelete(id: string) {
+   async function handleDelete(id: string) {
     setActionError(null)
     try {
       await deleteIssue(id)
       replaceIssues((issues) => issues.filter((i) => i._id !== id))
+      notify('Issue deleted')
     } catch (err) {
-      setActionError(messageFor(err))
+      failAction(err)
     }
   }
+ 
+
  
   if (state.kind === 'loading') return <p role="status" className="text-sm text-muted-foreground">Loading issues…</p>
   if (state.kind === 'error') return <p role="alert" className={alertClass}>{state.message}</p>
  //what this function returns is the array of issues from the loaded state which was assigned to it by the set state function in load 
   return (
     <div className="flex flex-col gap-6">
-      <AddIssueForm onAdd={handleAdd} />
+      {canCreate && <AddIssueForm onAdd={handleAdd} />}
       {actionError && <p role="alert" className={alertClass}>{actionError}</p>}
       {state.issues.length === 0 ? (
         <p className="text-sm text-muted-foreground">No issues yet. Add the first one.</p>
@@ -86,10 +120,18 @@ export function IssueListPage({ onSelect }: IssueListPageProps) {
         <IssueList
           issues={state.issues}
           onSelect={onSelect}
-          onStatusChange={handleStatusChange}
-          onDelete={handleDelete}
+          onStatusChange={canChangeStatus ? handleStatusChange : undefined}
+          onDelete={canDelete ? handleDelete : undefined}
         />
       )}
     </div>
   )
 }
+
+
+
+
+
+
+
+
