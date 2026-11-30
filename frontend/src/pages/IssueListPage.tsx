@@ -3,7 +3,7 @@ import { ApiError, createIssue, deleteIssue, listIssues, setStatus } from '../ap
 import type { IssueDraft } from '../api'
 import { AddIssueForm } from '../components/AddIssueForm'
 import { IssueList } from '../components/IssueList'
-import { notify } from '../lib/notify'
+import { notify } from '../lib/notify.ts'
 import type { Issue, Status } from '../types'
 
 type LoadState =

@@ -3906,3 +3906,176 @@ mun which suits a phone's view better.
 
 
 **Lab 06-04**
+
+
+STEP 10 
+
+
+Eve expected results 
+Bo expected results 
+Quinn expected results 
+Pat expected results 
+Tia expected results 
+Nate expected results 
+
+
+Your role may not issue:close
+Only the person this issue is assigned to may do that
+
+
+signed in to the page after deleting the cookie and it worked and took me back to the orignal page
+
+google login
+Sign-in did not work. Please try again.
+
+STEP 14
+
+
+Open Search with no filters. You should see five issues (or fewer, if you have fewer) and Page 1. Previous should be switched off.
+
+Expected result
+
+Type a word that appears in one title and press Search. The address should change to /search?q=... and the list should shrink.
+
+Expected Result 
+
+Choose a status. The address should gain status=.... Press the browser's Back button. The filter should undo itself.
+
+Expected Result 
+
+With more than five issues in your database, press Next. The address should gain page=2. Then change the status. page should disappear from the address.
+
+
+Expected Result 
+
+
+Refresh the page in the middle of a search. You should land on the same search with the same page.
+
+
+Expected Result 
+
+Copy the address into a new tab. You should see the same results.
+
+Expected Result 
+
+
+Type ?status=banana&page=-4&sort=sideways into the address by hand. The page should not break. It should treat the nonsense as the defaults.
+
+
+Expected Result 
+
+Step 15 — Break it on purpose
+
+1
+
+ FAIL  src/tests/App.test.tsx > Protected routes > sends a signed-out person from an edit address to the Sign in page too
+TestingLibraryElementError: Unable to find role="heading" and name "Sign in"
+
+
+
+ FAIL  src/tests/App.test.tsx > Protected routes > sends a signed-out person from / to the Sign in page, without asking the API for issues
+TestingLibraryElementError: Unable to find role="heading" and name "Sign in"
+
+
+
+2
+
+
+ FAIL  src/tests/App.test.tsx > Role-aware screens (a convenience for the person; the API still decides) > a Developer can add issues and gets the Status dropdowns (the API decides which changes are allowed) but no Delete buttons
+TestingLibraryElementError: Found multiple elements with the role "button" and name "Delete"
+
+3
+
+ FAIL  src/tests/App.test.tsx > Protected routes > goes to the Sign in page when the API says 401 even though the screen thought you were signed in
+TestingLibraryElementError: Unable to find role="heading" and name "Sign in"
+
+
+
+4
+
+
+ FAIL  src/tests/SignInPage.test.tsx > SignInPage > sends an already signed-in person back to where they were going
+TestingLibraryElementError: Unable to find an element with the text: Edit page. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+
+
+ FAIL  src/tests/SignInPage.test.tsx > SignInPage > does not show the Sign in page to somebody who is already signed in
+TestingLibraryElementError: Unable to find an element with the text: Home page. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+
+ FAIL  src/tests/SignInPage.test.tsx > SignInPage > goes back to the page the person was trying to reach
+TestingLibraryElementError: Unable to find an element with the text: Edit page. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+
+ FAIL  src/tests/SignInPage.test.tsx > SignInPage > signs in with the better-auth client and then shows the home page once the session arrives
+TestingLibraryElementError: Unable to find an element with the text: Home page. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+
+
+5
+
+
+ FAIL  src/tests/notifications.test.tsx > notifications (toasts) > tells the person when an issue was added
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'Issue added' ]
+
+
+
+
+
+6
+
+
+ FAIL  src/tests/App.test.tsx > Protected routes > goes to the Sign in page when the API says 401 even though the screen thought you were signed in
+TestingLibraryElementError: Unable to find role="heading" and name "Sign in"
+
+
+
+7
+
+
+
+ FAIL  src/tests/permissions.test.ts > permissions (the screen's reading of your API's chart) > does not know a role that does not exist, or no role at all
+AssertionError: expected true to be false // Object.is equality
+
+
+ FAIL  src/tests/App.test.tsx > Role-aware screens (a convenience for the person; the API still decides) > a person with no role yet sees the issues, a friendly explanation, and nothing to change
+TestingLibraryElementError: Unable to find an element with the text: /signed in, but your account has no role yet/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+
+
+ FAIL  src/tests/App.test.tsx > Navigation bar and the session > says "no role yet" in the bar for a person whose role is not one of the five
+TestingLibraryElementError: Unable to find an element with the text: /no role yet/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+
+
+
+8
+
+
+ FAIL  src/tests/search.test.tsx > SearchPage paging > goes back to page 1 when a filter changes
+AssertionError: expected '/search?page=2&status=open' not to contain 'page='
+
+
+
+9
+
+Test Files  14 passed (14)
+      Tests  138 passed (138)
+   Start at  23:17:37
+   Duration  9.60s (environment 40%, tests 30%, import 17%, setup 11%, transform 2%)
+
+
+
+10
+
+ FAIL  src/tests/search.test.tsx > SearchPage > ignores nonsense in the address instead of breaking
+TestingLibraryElementError: Unable to find role="heading" and name "Issue number 12"
+
+
+
+11
+
+
+
+ FAIL  src/tests/search.test.tsx > SearchPage paging > switches Next off when the last page has fewer issues than a full page
+
