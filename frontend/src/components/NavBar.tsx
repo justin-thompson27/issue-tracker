@@ -30,6 +30,11 @@ export function NavBar() {
         </NavLink>
       )}
       {auth.status === 'signed-in' && (
+        <NavLink to="/search" className={linkClass}>
+          Search
+        </NavLink>
+      )}
+      {auth.status === 'signed-in' && (
         <span className="px-2 text-sm text-muted-foreground">
           {auth.user.name}
           {hasRole(auth.user.role) ? ` (${auth.user.role})` : ' (no role yet)'}

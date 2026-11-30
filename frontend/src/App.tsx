@@ -8,6 +8,7 @@ import { NavBar } from './components/NavBar'
 import { IssueEditPage } from './pages/IssueEditPage'
 import { IssueListPage } from './pages/IssueListPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { SearchPage } from './pages/SearchPage'
 import { SignInPage } from './pages/SignInPage'
  
 function Layout() {
@@ -56,6 +57,12 @@ function ListRoute() {
   )
 }
  
+function SearchRoute() {
+  const navigate = useNavigate()
+  const handleExpired = useExpiredSession()
+  return <SearchPage onSelect={(id) => navigate(`/edit/${id}`)} onUnauthorized={handleExpired} />
+}
+ 
 export default function App() {
   return (
     <Routes>
@@ -64,6 +71,7 @@ export default function App() {
         <Route element={<RequireAuth />}>
           <Route index element={<ListRoute />} />
           <Route path="edit/:id" element={<IssueEditPage />} />
+          <Route path="search" element={<SearchRoute />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
