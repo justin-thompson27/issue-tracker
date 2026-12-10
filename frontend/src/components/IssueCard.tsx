@@ -97,12 +97,12 @@ export function IssueCard({ issue, onSelect, onStatusChange, onDelete }: IssueCa
           <p className="text-sm text-muted-foreground">Reported by {issue.author.fullName}</p>
           <div className="flex flex-wrap items-center gap-2">
             {onSelect && (
-              <Button type="button" variant="outline" size="sm" onClick={() => onSelect(issue._id)}>
+              <Button type="button" variant="outline" size="sm" className="text-fuchsia-500 hover:text-fuchsia-600" onClick={() => onSelect(issue._id)}>
                 View
               </Button>
             )}
             {onStatusChange && (
-              <label className="flex items-center gap-2 text-sm">
+              <label className="flex items-center gap-2 text-sm text-fuchsia-600">
                 Status
                 <NativeSelect
                   size="sm"

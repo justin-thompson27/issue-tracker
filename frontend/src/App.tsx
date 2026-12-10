@@ -19,7 +19,7 @@ function Layout() {
     <>
       <header className="border-b">
         <div className="mx-auto flex max-w-4xl flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <h1 className="text-xl font-semibold">Issue Tracker</h1>
+          <h1 className="text-xl font-semibold text-fuchsia-600">Issue Tracker</h1>
           <NavBar />
         </div>
       </header>

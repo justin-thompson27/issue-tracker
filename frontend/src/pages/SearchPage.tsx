@@ -33,12 +33,14 @@ function SearchBox({ q, onSearch }: SearchBoxProps) {
   }
  
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-end text-fuchsia-500">
       <label className="flex flex-col gap-1 text-sm">
         Search words
         <Input value={draftQ} onChange={(e) => setDraftQ(e.target.value)} />
       </label>
-      <Button type="submit">Search</Button>
+      <Button type="submit" className="border-purple-900 bg-black text-fuchsia-500 hover:bg-neutral-900 hover:text-purple-300 dark:bg-black dark:hover:bg-neutral-900">
+        Search
+      </Button>
     </form>
   )
 }
@@ -91,7 +93,7 @@ function SearchResults({ q, status, priority, sort, page, onPage, onSelect, onUn
   return (
     <>
       {state.kind === 'loading' && (
-        <div role="status" aria-label="Loading results" className="flex flex-col gap-3">
+        <div role="status" aria-label="Loading results" className="flex flex-col gap-3 ">
           <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
@@ -103,10 +105,10 @@ function SearchResults({ q, status, priority, sort, page, onPage, onSelect, onUn
         </p>
       )}
       {state.kind === 'loaded' && state.issues.length === 0 && (
-        <p className="text-sm text-muted-foreground">No issues match your search.</p>
+        <p className="text-sm text-muted-foreground italic">No issues match your search.</p>
       )}
       {state.kind === 'loaded' && state.issues.length > 0 && (
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2  ">
           {state.issues.map((issue) => (
             <li key={issue._id}>
               <IssueCard issue={issue} onSelect={onSelect} />
@@ -115,11 +117,11 @@ function SearchResults({ q, status, priority, sort, page, onPage, onSelect, onUn
         </ul>
       )}
  
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 text-fuchsia-500 italic">
         <Button type="button" variant="outline" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>
           Previous
         </Button>
-        <span className="text-sm">Page {page}</span>
+        <span className="text-sm ">Page {page}</span>
         <Button
           type="button"
           variant="outline"
@@ -162,10 +164,10 @@ export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
  
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Search issues</h2>
+      <h2 className="text-lg font-semibold text-fuchsia-500">Search issues</h2>
       <SearchBox key={q} q={q} onSearch={(text) => change({ q: text })} />
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
-        <label className="flex flex-col gap-1 text-sm">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end text-fuchsia-500">
+        <label className="flex flex-col gap-1 text-sm italic">
           Status
           <NativeSelect value={status} onChange={(e) => change({ status: e.target.value })}>
             <NativeSelectOption value="any">any</NativeSelectOption>
@@ -174,7 +176,7 @@ export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
             <NativeSelectOption value="closed">closed</NativeSelectOption>
           </NativeSelect>
         </label>
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex flex-col gap-1 text-sm italic">
           Priority
           <NativeSelect value={priority} onChange={(e) => change({ priority: e.target.value })}>
             <NativeSelectOption value="any">any</NativeSelectOption>
@@ -183,7 +185,7 @@ export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
             <NativeSelectOption value="high">high</NativeSelectOption>
           </NativeSelect>
         </label>
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex flex-col gap-1 text-sm italic">
           Sort
           <NativeSelect value={sort} onChange={(e) => change({ sort: e.target.value })}>
             <NativeSelectOption value="-createdOn">newest first</NativeSelectOption>

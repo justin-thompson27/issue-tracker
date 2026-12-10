@@ -62,7 +62,7 @@ export function DashboardPage({ onUnauthorized }: DashboardPageProps) {
 
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Dashboard</h2>
+      <h2 className="text-lg font-semibold text-fuchsia-500">Dashboard</h2>
 
       {state.kind === 'loading' && (
         <p role="status" className="text-sm text-muted-foreground">
@@ -80,24 +80,24 @@ export function DashboardPage({ onUnauthorized }: DashboardPageProps) {
       )}
 
       {state.kind === 'loaded' && state.issues.length === 0 && (
-        <p className="text-sm text-muted-foreground">No issues yet.</p>
+        <p className="text-sm text-muted-foreground italic">No issues yet.</p>
       )}
 
       {state.kind === 'loaded' && state.issues.length > 0 && (
         <>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm  italic text-fuchsia-500">
             {`Counted from ${state.issues.length} ${state.issues.length === 1 ? 'issue' : 'issues'}.`}
           </p>
 
           {state.issues.length === LIMIT && (
-            <p className="rounded-md border p-3 text-sm text-muted-foreground">
+            <p className="rounded-md border p-3 text-sm text-muted-foreground italic">
               There may be more than 50 issues.
             </p>
           )}
 
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
-              <CardContent className="flex flex-col gap-3">
+              <CardContent className="flex flex-col gap-3 text-pink-600">
                 <h3 id="by-status-heading" className="text-base font-medium">
                   Issues by status
                 </h3>
@@ -118,7 +118,7 @@ export function DashboardPage({ onUnauthorized }: DashboardPageProps) {
             </Card>
 
             <Card>
-              <CardContent className="flex flex-col gap-3">
+              <CardContent className="flex flex-col gap-3 text-pink-600">
                 <h3 id="by-priority-heading" className="text-base font-medium">
                   Issues by priority
                 </h3>

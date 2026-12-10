@@ -98,7 +98,7 @@ current,
   return ( //first return is for the board page
     //if there is an action error, it will be displayed here
     //maps through the the columns array creating a section for each column only containing the issues that match the status of the column
-    <div className="flex flex-col gap-6"> 
+    <div className="flex flex-col gap-6 text-fuchsia-500"> 
       <h2>Board</h2> 
       {actionError && <p role="alert" className={alertClass}>{actionError}</p>} 
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -113,17 +113,19 @@ current,
              <p>{cards.length} {cards.length === 1 ? 'issue' : 'issues'}</p> 
               {cards.length === 0 ? (
                 <p>Nothing here.</p>
-              ) : (
-                cards.map((issue) => (
-                  <IssueCard
-                    key={issue._id}
-                    issue={issue}
-                    onSelect={onSelect}
-                    onStatusChange={canChangeStatus ? handleStatusChange : undefined}
-                  />
-                ))
-              )}
-            </section>
+              ) :  (
+              <div className="mt-2 flex flex-col gap-4">
+              {cards.map((issue) => (
+              <IssueCard
+                key={issue._id}
+                issue={issue}
+                onSelect={onSelect}
+                onStatusChange={canChangeStatus ? handleStatusChange : undefined}
+              />
+            ))}
+          </div>
+          )}
+          </section>
           )
         })}
       </div>

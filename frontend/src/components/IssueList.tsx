@@ -28,8 +28,8 @@ export function IssueList({ issues, onSelect, onStatusChange, onDelete }: IssueL
   const shown = filter === 'all' ? issues : issues.filter((i) => i.status === filter)
  
   return (
-    <section className="flex flex-col gap-4">
-      <label className="flex items-center gap-2 text-sm">
+    <section className="flex flex-col gap-4 text-fuchsia-500">
+      <label className="flex items-center gap-2 text-sm font-semibold ">
         Filter by status
         <NativeSelect value={filter} onChange={handleFilterChange}>
           {filters.map((f) => (
@@ -39,11 +39,11 @@ export function IssueList({ issues, onSelect, onStatusChange, onDelete }: IssueL
           ))}
         </NativeSelect>
       </label>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm  text-muted-fuchsia-500/40 italic">
         Showing {shown.length} of {issues.length} issues
       </p>
       {shown.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No issues to show.</p>
+        <p className="text-sm text-muted-foreground text-fuchsia-500/60 italic">No issues to show.</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {shown.map((issue) => (

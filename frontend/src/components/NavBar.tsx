@@ -23,36 +23,36 @@ export function NavBar() {
   }
  
   return (
-    <nav aria-label="Main" className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+    <nav aria-label="Main" className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4 text-fuchsia-500">
       {auth.status === 'signed-in' && (
         <NavLink to="/" end className={linkClass}>
-          Issues
+          <span className="text-fuchsia-500">Issues</span>
         </NavLink>
       )}
       {auth.status === 'signed-in' && (
-        <NavLink to="/search" className={linkClass}>
-          Search
+        <NavLink to="/search" className={linkClass} >
+          <span className="text-fuchsia-500"> Search</span>
         </NavLink>
       )}
       {auth.status === 'signed-in' && (
-        <span className="px-2 text-sm text-muted-foreground">
+        <span className="px-2 text-sm text-red-300">
           {auth.user.name}
           {hasRole(auth.user.role) ? ` (${auth.user.role})` : ' (no role yet)'}
         </span>
       )}
        {auth.status === 'signed-in' && (
         <NavLink to="/dashboard" className={linkClass}>
-          Dashboard
+          <span className="text-fuchsia-500"> Dashboard</span>
         </NavLink>
       )}
       {auth.status === 'signed-in' && (
         <NavLink to="/board" className={linkClass}>
-          Board
+          <span className="text-fuchsia-500">Board</span>
         </NavLink>
       )}
       {auth.status === 'signed-in' && (
         <NavLink to="/manage-users" className={linkClass}>
-          Users
+          <span className="text-fuchsia-500">Users</span>
         </NavLink>
       )}
       {auth.status === 'signed-in' && (

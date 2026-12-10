@@ -68,8 +68,8 @@ export function UserCard({ user, onEmployeeStatusChange, onFire }: UserCardProps
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {onEmployeeStatusChange && (
-              <label className="flex items-center gap-2 text-sm">
-                EmploymentStatus
+              <label className="flex items-center gap-2 text-sm ">
+                <span className="text-purple-900 ">Employment Status</span>
                 <NativeSelect
                   size="sm"
                   value={user.employeeStatus}
