@@ -40,6 +40,21 @@ export function NavBar() {
           {hasRole(auth.user.role) ? ` (${auth.user.role})` : ' (no role yet)'}
         </span>
       )}
+       {auth.status === 'signed-in' && (
+        <NavLink to="/dashboard" className={linkClass}>
+          Dashboard
+        </NavLink>
+      )}
+      {auth.status === 'signed-in' && (
+        <NavLink to="/board" className={linkClass}>
+          Board
+        </NavLink>
+      )}
+      {auth.status === 'signed-in' && (
+        <NavLink to="/manage-users" className={linkClass}>
+          Users
+        </NavLink>
+      )}
       {auth.status === 'signed-in' && (
         <Button type="button" variant="outline" size="sm" onClick={handleSignOut}>
           Sign out

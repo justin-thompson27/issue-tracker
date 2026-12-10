@@ -1,8 +1,10 @@
 import { z } from 'zod'
-import { issueSchema } from './types'
-import type { Issue , Status } from './types'
+import { issueSchema  } from './types'
+import type {  Issue , Status  } from './types'
+import type { CombinedExtendedUser , EmployeeStatus, } from '../../src/schema/userSchemas'
+import {  combinedUserRefSchema} from '../../src/schema/userSchemas'
 import type { CreateIssueInput } from './schemas/issueForm'
- 
+import type { ZodType } from 'zod'
 
 
 type FieldProblem = { path: string; message: string }
@@ -57,11 +59,20 @@ function withBody(method: string, body: unknown): RequestInit {
 export type IssueDraft =  CreateIssueInput;
 
  
+
 export function listIssues(): Promise<Issue[]> {
+  return getJson('/issues?limit=50', z.array(issueSchema)) //added a limit of 50 for list issues
+}
+
+
+export function listUsers(): Promise<CombinedExtendedUser[]> {
+  return getJson('/users?limit=50', z.array(combinedUserRefSchema)) //added a limit of 50 for list users
+}
+/* export function listIssues(): Promise<Issue[]> {
   return getJson('/issues', z.array(issueSchema)) //z.arrary creates an array of the schemas , if a single issue is sent then it will throw an error because multiple issues are expected
   //get json returns a validated array of issues if they all pass the schema check otherwise it will throw an error
 }
-
+ */
 
 export function getIssue(id: string): Promise<Issue> {
   return getJson(`/issues/${id}`, issueSchema) //returns the json of a issue with a matching id 
@@ -85,6 +96,24 @@ export async function deleteIssue(id: string): Promise<void> {
 }
 
 
+export function setUserStatus(id: string, employeeStatus: EmployeeStatus): Promise<CombinedExtendedUser> {
+  return getJson(
+    `/users/${id}/employee-status`,
+    combinedUserRefSchema as unknown as z.ZodType<CombinedExtendedUser>,
+    withBody('PATCH', { employeeStatus }),
+  )
+}
+
+/*  export function setUserStatus(id: string, status: EmployeeStatus): Promise<CombinedExtendedUser> {
+  return getJson<CombinedExtendedUser>(`/users/${id}/employee-status`, combinedUserRefSchema as z.ZodType<CombinedExtendedUser>, withBody('PATCH', { status })) //returns a new json body with the edited status
+}
+  */
+
+/* export function setUserStatus(id: string, status: EmployeeStatus): Promise<CombinedExtendedUser> {
+  return getJson(`/users/${id}/status`,combinedUserRefSchema , withBody('PATCH', { status }),
+  )
+}
+ */
 export type SearchParams = {
   q?: string
   status?: Status

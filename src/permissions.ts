@@ -39,7 +39,7 @@ export const roles = {
   technicalManager: ac.newRole({
     issue: ["create", "assign", "delete"],
     comment: ["create", "deleteAny"],
-    user: ["set-role"],
+    user: ["set-role" , "ban" , "update", "list"],
   }),
 };
  

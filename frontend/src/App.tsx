@@ -10,7 +10,10 @@ import { IssueListPage } from './pages/IssueListPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { SearchPage } from './pages/SearchPage'
 import { SignInPage } from './pages/SignInPage'
- 
+import { DashboardPage } from './pages/DashboardPage'
+import { BoardPage } from './pages/BoardPage'
+import { UserPage } from './pages/UserPage'
+
 function Layout() {
   return (
     <>
@@ -56,11 +59,51 @@ function ListRoute() {
     </>
   )
 }
+
+function ListUserRoute() {
+
+
+  const auth = useAuth()
+  const handleExpired = useExpiredSession()
+  const role = auth.status === 'signed-in' ? auth.user.role : undefined
+ 
+  return (
+    <>
+      {!hasRole(role) && (
+        <p className="mb-4 rounded-md border p-3 text-sm text-muted-foreground">
+          You are signed in, but your account has no role yet, so you can look but not change anything.
+        </p>
+      )}
+      <UserPage
+        onUnauthorized={handleExpired}
+        canFire={can(role, 'user:ban')}
+        // Closing needs the issue:close role. Any other status change needs the person to be the
+        // assignee, which the page cannot see. So anybody with a role gets the dropdown and the
+        // API decides, and its message is shown if it says no.
+        canChangeStatus={can(role , 'user:update')}
+      />
+    </>
+  )
+}
  
 function SearchRoute() {
   const navigate = useNavigate()
   const handleExpired = useExpiredSession()
   return <SearchPage onSelect={(id) => navigate(`/edit/${id}`)} onUnauthorized={handleExpired} />
+}
+
+function DashboardRoute() {
+  const handleExpired = useExpiredSession()
+  return <DashboardPage onUnauthorized={handleExpired} />
+}
+
+function BoardRoute(){
+  const auth = useAuth()
+  const navigate = useNavigate()
+  const handleExpired = useExpiredSession()
+  const role = auth.status === 'signed-in' ? auth.user.role : undefined
+  return <BoardPage onSelect={(id) => navigate(`/edit/${id}`)}
+onUnauthorized={handleExpired} canChangeStatus={hasRole(role)} />
 }
  
 export default function App() {
@@ -72,6 +115,9 @@ export default function App() {
           <Route index element={<ListRoute />} />
           <Route path="edit/:id" element={<IssueEditPage />} />
           <Route path="search" element={<SearchRoute />} />
+           <Route path="dashboard" element={<DashboardRoute />} />
+          <Route path="board" element={<BoardRoute />} />
+          <Route path="manage-users" element={<ListUserRoute />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

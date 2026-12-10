@@ -21,3 +21,8 @@ export  function getIssuesCollection()
   
    return db.collection<Issue>("issues");
 }
+
+export function getUsersCollection()
+{
+  return db.collection("user");
+}
