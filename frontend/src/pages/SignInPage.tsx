@@ -7,7 +7,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field
 import { Input } from '@/components/ui/input'
 import { useAuth } from '../auth/AuthContext'
 import { authClient } from '../lib/authClient'
-import gengar from '@/assets/gengar.gif'
+
  
 const signInSchema = z.object({
   email: z.email(),
