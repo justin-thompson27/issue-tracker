@@ -7,6 +7,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field
 import { Input } from '@/components/ui/input'
 import { useAuth } from '../auth/AuthContext'
 import { authClient } from '../lib/authClient'
+import gengar from '@/assets/gengar.gif'
  
 const signInSchema = z.object({
   email: z.email(),
@@ -59,7 +60,7 @@ export function SignInPage() {
   }
  
   return (
-    <section className="mx-auto flex max-w-sm flex-col gap-4">
+    <section className="mx-auto flex max-w-sm flex-col gap-4 ">
       <h2 className="text-lg font-semibold">Sign in</h2>
       {linkProblem && (
         <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">

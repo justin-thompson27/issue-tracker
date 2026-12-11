@@ -38,7 +38,7 @@ function SearchBox({ q, onSearch }: SearchBoxProps) {
         Search words
         <Input value={draftQ} onChange={(e) => setDraftQ(e.target.value)} />
       </label>
-      <Button type="submit" className="border-purple-900 bg-black text-fuchsia-500 hover:bg-neutral-900 hover:text-purple-300 dark:bg-black dark:hover:bg-neutral-900">
+      <Button type="submit" className="border-fuchsia-500 bg-black text-fuchsia-500 hover:bg-neutral-900 hover:text-purple-300 dark:bg-black dark:hover:bg-neutral-900">
         Search
       </Button>
     </form>

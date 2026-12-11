@@ -8,7 +8,7 @@ import { authClient } from '../lib/authClient'
 function linkClass({ isActive }: { isActive: boolean }) {
   return cn(
     'rounded-md px-2 py-1 text-sm',
-    isActive ? 'bg-muted font-medium' : 'text-muted-foreground hover:text-foreground',
+    isActive ? 'bg-purple-900 text-red-500 font-semibold border border-black' : 'text-foreground hover:bg-accent hover:text-destructive',
   )
 }
  

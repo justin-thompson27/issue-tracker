@@ -1,4 +1,4 @@
-import { Outlet, Route, Routes, useNavigate } from 'react-router'
+import { Outlet, Route, Routes, useNavigate , useLocation } from 'react-router'
 import { Toaster } from '@/components/ui/toast'
 import { RequireAuth } from './auth/RequireAuth'
 import { useAuth } from './auth/AuthContext'
@@ -13,21 +13,51 @@ import { SignInPage } from './pages/SignInPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { BoardPage } from './pages/BoardPage'
 import { UserPage } from './pages/UserPage'
+import gengarSideToSide from '@/assets/gengarSideToSide.gif'
+import sableye from '@/assets/sableye.gif'
+import chadleure from '@/assets/chadelure.gif'
+import cerludge from '@/assets/cerludge.gif'
+import evoline from '@/assets/evolline.gif'
+import gengar from '@/assets/gengar.gif'
+import gengarDisappearingLegs from '@/assets/gengarDisappearingLegs.gif'
+
+const backgrounds: Record<string, string> = {
+  '/': gengarSideToSide,
+  '/search': sableye,
+  '/dashboard': chadleure,
+  '/board': cerludge,
+  '/manage-users': evoline,
+  '/sign-in': gengar,
+}
+ 
+
 
 function Layout() {
+  const { pathname } = useLocation()
+  const bg = backgrounds[pathname] ?? gengarDisappearingLegs
+
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <header className="border-b">
-        <div className="mx-auto flex max-w-4xl flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-xl font-semibold text-fuchsia-600">Issue Tracker</h1>
           <NavBar />
         </div>
       </header>
-      <main className="mx-auto max-w-4xl p-4">
-        <Outlet />
-      </main>
+
+      <div className="relative flex-1">
+        <div
+          className="absolute inset-0 opacity-30 bg-no-repeat bg-fixed bg-right-bottom bg-[length:300px]"
+          style={{ backgroundImage: `url(${bg})` }}
+          aria-hidden="true"
+        />
+        <main className="relative mx-auto max-w-6xl p-4">
+          <Outlet />
+        </main>
+      </div>
+
       <Toaster />
-    </>
+    </div>
   )
 }
  
