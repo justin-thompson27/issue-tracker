@@ -69,7 +69,7 @@ export function UserCard({ user, onEmployeeStatusChange, onFire }: UserCardProps
 
   return (
     <article>
-      <Card>
+      <Card className="bg-[#a39bd3]">
         <CardContent className="flex flex-col gap-3">
           <h3 className="text-base font-medium">{user.fullName}</h3>
           <h4 className="text-base font-medium text-pink-600">{user.role ?? "user"}</h4>
@@ -77,10 +77,10 @@ export function UserCard({ user, onEmployeeStatusChange, onFire }: UserCardProps
             {/* <Badge variant={employeeStatusBadge[user.employeeStatus ?? "hired"]} className={employeeStatusClass[user.employeeStatus ?? "hired"]}>
                Employment Status: {user.employeeStatus ?? "hired"}
             </Badge> */}
-            <Badge variant="outline" className={employeeStatusClass[user.employeeStatus ?? "hired"]}>
+            <Badge  className={`bg-[#bcabd1] ${employeeStatusClass[user.employeeStatus ?? "hired"]}`}>
               Employment Status: {user.employeeStatus ?? "hired"}
             </Badge>
-            <Badge variant="outline" className="text-purple-700 border-purple-700 dark:text-purple-300 dark:border-purple-300">
+            <Badge variant="destructive" className="text-[#4a0534] border-purple-700 dark:text-purple-300 dark:border-purple-300">
               Time at Company: {toUserDto(user).timeAtCompany ?? 0} days
             </Badge>
           </div>
@@ -89,6 +89,10 @@ export function UserCard({ user, onEmployeeStatusChange, onFire }: UserCardProps
               <label className="flex items-center gap-2 text-sm ">
                 <span className="text-purple-900 ">Employment Status</span>
                 <NativeSelect
+                className= "border border-[#a86090]
+                focus-visible:border-black
+                focus-visible:ring-2
+                focus-visible:ring-black"
                   size="sm"
                   value={user.employeeStatus}
                   onChange={(e) => {

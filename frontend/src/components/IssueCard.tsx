@@ -87,14 +87,14 @@ export function IssueCard({ issue, onSelect, onStatusChange, onDelete }: IssueCa
  
   return (
     <article>
-      <Card>
+      <Card className="bg-[#a39bd3]">
         <CardContent className="flex flex-col gap-3">
           <h3 className="text-base font-medium">{issue.title}</h3>
           <div className="flex flex-wrap items-center gap-2">
             <Badge>{issue.status}</Badge>
             <Badge variant={priorityBadge[issue.priority]}>Priority: {issue.priority}</Badge>
           </div>
-          <p className="text-sm text-muted-foreground">Reported by {issue.author.fullName}</p>
+          <p className="text-sm text-zinc-800 italic">Reported by {issue.author.fullName}</p>
           <div className="flex flex-wrap items-center gap-2">
             {onSelect && (
               <Button type="button" variant="outline" size="sm" className="text-fuchsia-500 hover:text-fuchsia-600" onClick={() => onSelect(issue._id)}>
@@ -104,7 +104,11 @@ export function IssueCard({ issue, onSelect, onStatusChange, onDelete }: IssueCa
             {onStatusChange && (
               <label className="flex items-center gap-2 text-sm text-fuchsia-600">
                 Status
-                <NativeSelect
+                <NativeSelect className="
+                    border border-black
+                    focus-visible:border-black
+                    focus-visible:ring-2
+                    focus-visible:ring-black"                  
                   size="sm"
                   value={issue.status}
                   onChange={(e) => {
