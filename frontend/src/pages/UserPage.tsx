@@ -83,7 +83,8 @@ current,
     setActionError(null)
     try {
       const updated = await setUserStatus(id, status)
-      
+          console.log("UPDATED USER FROM SERVER:", updated)
+    console.log("CREATED AT:", updated.createdAt)
       replaceUsers((users) => users.map((u) => (u.userId === id ? updated : u)))
       notify('Status updated')
     } catch (err) {

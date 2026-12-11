@@ -53,7 +53,7 @@ usersRouter.get("/", async (req, res, next) => {
     const skip = Number(req.query.skip) || 0;
 
     const users = await getUsersCollection()
-      .find({}, { projection: { name: 1, role: 1, employeeStatus: 1 } })
+      .find({}, { projection: { name: 1, role: 1, employeeStatus: 1  , createdAt: 1} })
       .skip(skip)
       .limit(limit)
       .toArray();
@@ -64,6 +64,7 @@ usersRouter.get("/", async (req, res, next) => {
         fullName: u.name,
         role: u.role,
         employeeStatus: u.employeeStatus ?? undefined,
+        createdAt: u.createdAt ?? undefined,
       })),
     );
   } catch (err) {
@@ -104,9 +105,6 @@ usersRouter.get("/", async (req, res, next) => {
 
 
 usersRouter.patch("/:id/employee-status", requirePermission("user", "update"), async (req, res, next) => { 
-
-
-
     try{
 
 
@@ -133,7 +131,11 @@ usersRouter.patch("/:id/employee-status", requirePermission("user", "update"), a
       const users =  getUsersCollection();
       const result = await users.findOneAndUpdate(
         {_id: objectId}, 
-        { $set: { employeeStatus: parsed.data, updatedBy: req.user, updatedAt: new Date() } },
+        { $set: 
+          { employeeStatus: parsed.data, 
+            employmentEndedAt: parsed.data === "banned" ? new Date() : null,
+          updatedBy: req.user, 
+          updatedAt: new Date() } },
         {returnDocument: "after"},
       );
       if(!result)
@@ -145,6 +147,8 @@ usersRouter.patch("/:id/employee-status", requirePermission("user", "update"), a
         fullName: result.name,
         role: result.role,
         employeeStatus: result.employeeStatus,
+        createdAt: result.createdAt,
+        employmentEndedAt: result.employmentEndedAt
       });
     } 
     catch(error){

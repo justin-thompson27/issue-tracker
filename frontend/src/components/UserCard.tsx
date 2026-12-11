@@ -8,8 +8,27 @@ import type {  EmployeeStatus } from '../../../src/schema/userSchemas'
 import type {  CombinedExtendedUser } from '../../../src/schema/userSchemas'
  
 
+function daysBetween(
+  start?: Date | string | null,
+  end?: Date | string | null
+) {
+  if (!start) return 0;
 
+  const endDate = end ? new Date(end).getTime() : Date.now();
 
+  return Math.max(
+    0,
+    Math.floor(
+      (endDate - new Date(start).getTime()) / 86_400_000
+    )
+  );
+}
+
+function toUserDto(u: any) {
+
+  return { timeAtCompany: daysBetween(u.createdAt , u.employmentEndedAt) }
+
+}
 
 const employeeStatusClass = {
   hired: 'text-purple-700 border-purple-700 dark:text-purple-300 dark:border-purple-300',
@@ -60,6 +79,9 @@ export function UserCard({ user, onEmployeeStatusChange, onFire }: UserCardProps
             </Badge> */}
             <Badge variant="outline" className={employeeStatusClass[user.employeeStatus ?? "hired"]}>
               Employment Status: {user.employeeStatus ?? "hired"}
+            </Badge>
+            <Badge variant="outline" className="text-purple-700 border-purple-700 dark:text-purple-300 dark:border-purple-300">
+              Time at Company: {toUserDto(user).timeAtCompany ?? 0} days
             </Badge>
           </div>
           <div className="flex flex-wrap items-center gap-2">

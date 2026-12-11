@@ -16,10 +16,10 @@ export const ExtendedUserRefSchema = setRoleSchema.extend({
   fullName: z.string(),
   email: z.string().email().optional(),
   employeeStatus: employeeStatusSchema.optional(),
-  createdAt: z.string().optional(),
+  createdAt: z.coerce.date().optional(),
   timeAtCompany: z.number().optional(),
   role: z.string().optional(),
-
+   employmentEndedAt: z.date().nullable().optional(),
 })
 
 export const combinedUserRefSchema = ExtendedUserRefSchema;
