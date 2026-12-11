@@ -9,11 +9,7 @@ import type {  CombinedExtendedUser } from '../../../src/schema/userSchemas'
  
 
 
-const employeeStatusBadge = {
-  hired: 'secondary',
-  'on-leave': 'text-teal-300',
-  banned: 'destructive',
-} as const
+
 
 const employeeStatusClass = {
   hired: 'text-purple-700 border-purple-700 dark:text-purple-300 dark:border-purple-300',
