@@ -13,6 +13,7 @@ import { SignInPage } from './pages/SignInPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { BoardPage } from './pages/BoardPage'
 import { UserPage } from './pages/UserPage'
+import { LandingPage } from './pages/landingPage'
 import gengarSideToSide from '@/assets/gengarSideToSide.gif'
 import sableye from '@/assets/sableye.gif'
 import chadleure from '@/assets/chadelure.gif'
@@ -20,6 +21,7 @@ import cerludge from '@/assets/cerludge.gif'
 import evoline from '@/assets/evolline.gif'
 import gengar from '@/assets/gengar.gif'
 import gengarDisappearingLegs from '@/assets/gengarDisappearingLegs.gif'
+
 
 const backgrounds: Record<string, string> = {
   '/': gengarSideToSide,
@@ -38,9 +40,9 @@ function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <h1 className="text-xl font-semibold text-fuchsia-600">Issue Tracker</h1>
+      <header className="border-b border-black">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between ">
+          <h1 className="text-xl font-semibold text-fuchsia-600 block w-full text-center sm:text-left ">Issue Tracker</h1>
           <NavBar />
         </div>
       </header>
@@ -127,6 +129,7 @@ function DashboardRoute() {
   return <DashboardPage onUnauthorized={handleExpired} />
 }
 
+
 function BoardRoute(){
   const auth = useAuth()
   const navigate = useNavigate()
@@ -140,6 +143,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
+        <Route path="/welcome" element={<LandingPage />} />
         <Route path="sign-in" element={<SignInPage />} />
         <Route element={<RequireAuth />}>
           <Route index element={<ListRoute />} />

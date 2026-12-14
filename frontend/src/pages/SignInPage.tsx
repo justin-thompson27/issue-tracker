@@ -74,8 +74,10 @@ export function SignInPage() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="sign-in-email">Email</FieldLabel>
-                <Input {...field} id="sign-in-email" type="email" autoComplete="email" aria-invalid={fieldState.invalid} />
+                <FieldLabel htmlFor="sign-in-email" className="font-medium text-white">
+                  Email
+                </FieldLabel>
+                <Input {...field} id="sign-in-email" type="email" className="border border-black"  autoComplete="email" aria-invalid={fieldState.invalid} />
                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
@@ -85,8 +87,10 @@ export function SignInPage() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="sign-in-password">Password</FieldLabel>
-                <Input {...field} id="sign-in-password" type="password" autoComplete="current-password" aria-invalid={fieldState.invalid} />
+                <FieldLabel htmlFor="sign-in-password" className="font-medium text-white">
+                  Password
+                </FieldLabel>
+                <Input {...field} id="sign-in-password" type="password" className="border border-black" autoComplete="current-password" aria-invalid={fieldState.invalid} />
                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
@@ -94,12 +98,12 @@ export function SignInPage() {
           {form.formState.errors.root?.server?.message && (
             <FieldError>{form.formState.errors.root.server.message}</FieldError>
           )}
-          <Button type="submit" disabled={form.formState.isSubmitting}>
+          <Button type="submit" disabled={form.formState.isSubmitting} className="border border-black hover:bg-accent">
             Sign in
           </Button>
         </FieldGroup>
       </form>
-      <Button type="button" variant="outline" onClick={onGoogle}>
+      <Button type="button"  onClick={onGoogle}  className="text-white border border-black hover:bg-accent">
         Sign in with Google
       </Button>
     </section>

@@ -96,9 +96,9 @@ export function DashboardPage({ onUnauthorized }: DashboardPageProps) {
           )}
 
           <div className="grid gap-4 md:grid-cols-2">
-            <Card>
-              <CardContent className="flex flex-col gap-3 text-pink-600">
-                <h3 id="by-status-heading" className="text-base font-medium">
+            <Card className="bg-[#a39bd3]">
+              <CardContent className="flex flex-col gap-3 text-pink-600 ">
+                <h3 id="by-status-heading" className="text-base font-medium text-black">
                   Issues by status
                 </h3>
                 <ul aria-labelledby="by-status-heading" className="flex flex-col gap-2">
@@ -107,7 +107,7 @@ export function DashboardPage({ onUnauthorized }: DashboardPageProps) {
                     const count = state.issues.filter((i) => i.status === row.value).length
                     return (
                       <li key={row.value}>
-                        <Link to={`/search?status=${row.value}`} className={linkClass}>
+                        <Link to={`/search?status=${row.value}`} className={`${linkClass} border-black`}>
                           {`${row.label}: ${count}`}
                         </Link>
                       </li>
@@ -117,9 +117,9 @@ export function DashboardPage({ onUnauthorized }: DashboardPageProps) {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardContent className="flex flex-col gap-3 text-pink-600">
-                <h3 id="by-priority-heading" className="text-base font-medium">
+            <Card className="bg-[#a39bd3]">
+              <CardContent className="flex flex-col gap-3 text-pink-600 ">
+                <h3 id="by-priority-heading" className="text-base font-medium text-black">
                   Issues by priority
                 </h3>
                 <ul aria-labelledby="by-priority-heading" className="flex flex-col gap-2">
@@ -127,7 +127,7 @@ export function DashboardPage({ onUnauthorized }: DashboardPageProps) {
                     const count = state.issues.filter((i) => i.priority === row.value).length
                     return (
                       <li key={row.value}>
-                        <Link to={`/search?priority=${row.value}`} className={linkClass}>
+                        <Link to={`/search?priority=${row.value}`} className={`${linkClass} border-black`}>
                           {`${row.label}: ${count}`}
                         </Link>
                       </li>

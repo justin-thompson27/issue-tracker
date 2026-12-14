@@ -89,10 +89,7 @@ export function UserCard({ user, onEmployeeStatusChange, onFire }: UserCardProps
               <label className="flex items-center gap-2 text-sm ">
                 <span className="text-purple-900 ">Employment Status</span>
                 <NativeSelect
-                className= "border border-[#a86090]
-                focus-visible:border-black
-                focus-visible:ring-2
-                focus-visible:ring-black"
+                className="border-black"
                   size="sm"
                   value={user.employeeStatus}
                   onChange={(e) => {

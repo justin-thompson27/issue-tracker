@@ -23,7 +23,7 @@ export function NavBar() {
   }
  
   return (
-    <nav aria-label="Main" className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4 text-fuchsia-500">
+    <nav aria-label="Main" className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4 text-fuchsia-500 ">
       {auth.status === 'signed-in' && (
         <NavLink to="/" end className={linkClass}>
           <span className="text-fuchsia-500">Issues</span>
@@ -56,12 +56,12 @@ export function NavBar() {
         </NavLink>
       )}
       {auth.status === 'signed-in' && (
-        <Button type="button" variant="outline" size="sm" onClick={handleSignOut}>
+        <Button type="button" variant="outline" size="sm" onClick={handleSignOut} className="border border-black hover:bg-accent">
           Sign out
         </Button>
       )}
       {auth.status === 'signed-out' && (
-        <NavLink to="/sign-in" className={linkClass}>
+        <NavLink to="/sign-in" className={ 'block w-full text-center sm:text-left rounded-lg  border border-black hover:bg-accent whitespace-nowrap shrink-0 w-auto px-4' + linkClass}>
           Sign in
         </NavLink>
       )}

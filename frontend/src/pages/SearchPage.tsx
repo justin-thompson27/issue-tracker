@@ -34,9 +34,9 @@ function SearchBox({ q, onSearch }: SearchBoxProps) {
  
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-end text-fuchsia-500">
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1 text-sm ">
         Search words
-        <Input value={draftQ} onChange={(e) => setDraftQ(e.target.value)} />
+        <Input className="border-black" value={draftQ} onChange={(e) => setDraftQ(e.target.value)} />
       </label>
       <Button type="submit" className="border-fuchsia-500 bg-black text-fuchsia-500 hover:bg-neutral-900 hover:text-purple-300 dark:bg-black dark:hover:bg-neutral-900">
         Search
@@ -118,11 +118,12 @@ function SearchResults({ q, status, priority, sort, page, onPage, onSelect, onUn
       )}
  
       <div className="flex items-center gap-3 text-fuchsia-500 italic">
-        <Button type="button" variant="outline" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        <Button className="hover:bg-accent border border-black" type="button" variant="outline" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>
           Previous
         </Button>
         <span className="text-sm ">Page {page}</span>
         <Button
+          className="hover:bg-accent border border-black"
           type="button"
           variant="outline"
           size="sm"

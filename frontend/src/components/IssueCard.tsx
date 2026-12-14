@@ -76,7 +76,7 @@ type IssueCardProps = {
   onDelete?: (id: string) => void
 }
  
-const priorityBadge = {
+export const priorityBadge = {
   low: 'secondary',
   medium: 'outline',
   high: 'destructive',
@@ -97,18 +97,14 @@ export function IssueCard({ issue, onSelect, onStatusChange, onDelete }: IssueCa
           <p className="text-sm text-zinc-800 italic">Reported by {issue.author.fullName}</p>
           <div className="flex flex-wrap items-center gap-2">
             {onSelect && (
-              <Button type="button" variant="outline" size="sm" className="text-fuchsia-500 hover:text-fuchsia-600" onClick={() => onSelect(issue._id)}>
+              <Button type="button" variant="outline" size="sm" className=" hover:bg-accent border border-black text-fuchsia-500 hover:text-fuchsia-600" onClick={() => onSelect(issue._id)}>
                 View
               </Button>
             )}
             {onStatusChange && (
               <label className="flex items-center gap-2 text-sm text-fuchsia-600">
                 Status
-                <NativeSelect className="
-                    border border-black
-                    focus-visible:border-black
-                    focus-visible:ring-2
-                    focus-visible:ring-black"                  
+                <NativeSelect  className="border-black"              
                   size="sm"
                   value={issue.status}
                   onChange={(e) => {
@@ -132,10 +128,10 @@ export function IssueCard({ issue, onSelect, onStatusChange, onDelete }: IssueCa
             {onDelete && confirming && (
               <span className="flex flex-wrap items-center gap-2 text-sm">
                 <span>Delete this issue?</span>
-                <Button type="button" variant="destructive" size="sm" onClick={() => onDelete(issue._id)}>
+                <Button type="button" variant="destructive" size="sm" className="border border-black" onClick={() => onDelete(issue._id)}>
                   Yes, delete
                 </Button>
-                <Button type="button" variant="outline" size="sm" onClick={() => setConfirming(false)}>
+                <Button type="button" variant="outline" size="sm" className="border border-black" onClick={() => setConfirming(false)}>
                   Cancel
                 </Button>
               </span>
