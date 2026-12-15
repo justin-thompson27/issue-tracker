@@ -12,7 +12,7 @@ import { loadIssue } from "../middleware/loadIssue.js";
 import {   requireIssueRule,  requirePermissionOr,} from "../middleware/requireIssueRule.js";
 import { canEditIssue, canWorkOnIssue , canDeleteComment } from "../issueRules.js";
 import { requireAssignableUser } from "../middleware/requireAssignableUser.js";
-
+import { generateIssueTitleController } from "../controllers/issueController.js";
 
 
 function onlyWhenClosing(check: RequestHandler): RequestHandler {
@@ -59,7 +59,7 @@ issuesRouter.post("/:id/test-cases",requirePermission("testCase", "create"),assi
 //POST /issues/:id/time-log
 //Creates a new time log entry using its MongoDB id.
 issuesRouter.post("/:id/time-log",requirePermission("timeLog", "create"),validateBody(postTimelogSchema),postTimeLogEntry); 
-
+issuesRouter.post("/:id/generate-title",validateParams(issueIdParamsSchema), generateIssueTitleController);
 
 //PATCH
 issuesRouter.patch("/:id",validateBody(updateIssueSchema),loadIssue, requireIssueRule( canEditIssue,"Only the author may edit this issue" ),updateIssue);

@@ -1,7 +1,9 @@
 import { tool } from "ai";
 import { z } from "zod";
 import { getIssuesCollection } from "../db.js";
- 
+import { id } from "zod/locales";
+import { ObjectId } from "mongodb"; 
+
 // The model chooses the words, so they are untrusted.
 // Escape them before they go into a regex.
 function escapeRegExp(text: string): string {
@@ -34,3 +36,32 @@ export const searchIssues = tool({
     }));
   },
 });
+
+
+export async function FindTitle(id: string) {
+  // Make sure the ID is a valid MongoDB ObjectId.
+  if (!ObjectId.isValid(id)) {
+    throw new Error("Invalid issue ID");
+  }
+
+  // Find the issue and retrieve only its title and description.
+  const found = await getIssuesCollection().findOne(
+    { _id: new ObjectId(id) },
+    { projection: { title: 1, description: 1 } }
+  );
+
+  // Handle an issue that doesn't exist.
+  if (!found) {
+    throw new Error("Issue not found");
+  }
+
+  // Return the information needed by the AI.
+  return {
+    id: String(found._id),
+    title: found.title,
+    description: found.description,
+  };
+}
+
+
+

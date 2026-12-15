@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import { ApiError, getIssue, updateIssue } from '../api'
+import { ApiError, getIssue, updateIssue , generateIssueTitle, } from '../api'
 import { useExpiredSession } from '../auth/useExpiredSession'
 import type { IssueDraft } from '../api'
 import { AddIssueForm } from '../components/AddIssueForm'
 import type { Issue } from '../types'
- 
+import  type { TriageTitleSuggestion } from '@/schemas/triageSchemas'
 type LoadState =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
@@ -17,7 +17,12 @@ function IssueEditor({ id }: { id: string }) {
   const navigate = useNavigate()
   const handleExpired = useExpiredSession()
   const [state, setState] = useState<LoadState>({ kind: 'loading' })
- 
+  
+  const [suggestion, setSuggestion] = useState<TriageTitleSuggestion | null>(null)
+  const [generating, setGenerating] = useState(false)
+  const [generateError, setGenerateError] = useState<string | null>(null)
+
+
   useEffect(() => {
     let ignore = false
     const load = async () => {
@@ -44,9 +49,62 @@ function IssueEditor({ id }: { id: string }) {
     await updateIssue(id, draft)
     navigate('/')
   }
+
+
+  async function handleGenerateTitle() {
+  try {
+    setGenerating(true)
+    setGenerateError(null)
+    setSuggestion(null)
+
+    const result = await generateIssueTitle(id)
+
+    setSuggestion(result)
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) {
+      void handleExpired()
+      return
+    }
+
+    setGenerateError(
+      err instanceof ApiError
+        ? err.message
+        : 'Could not generate a title'
+    )
+  } finally {
+    setGenerating(false)
+  }
+}
  
   return (
     <>
+        <button
+      type="button"
+      onClick={handleGenerateTitle}
+      className='border border-black rounded-3xl text-pink-400 w-fit items-center px-4 py-2 mx-auto'
+      disabled={generating}
+    >
+      {generating ? 'Generating...' : '✨ Generate Title with AI'}
+    </button>
+
+    {generateError && (
+      <p role="alert">{generateError}</p>
+    )}
+
+   {suggestion && (
+  <div className='text-fuchsia-500 italic '>
+    <h3>Suggested title</h3>
+    <p>{suggestion.title}</p>
+    <p>{suggestion.reason}</p>
+
+    <button
+      type="button"
+      onClick={() => setSuggestion(null)}>
+      Dismiss
+    </button>
+  </div>
+)}
+
       {state.kind === 'loading' && <p role="status">Loading issue…</p>}
       {state.kind === 'error' && <p role="alert">{state.message}</p>}
       {state.kind === 'loaded' && (
@@ -70,10 +128,11 @@ export function IssueEditPage() {
   const { id } = useParams<{ id: string }>()
  
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex flex-col gap-4 text-pink-600">
       <h2>Edit issue</h2>
       <Link to="/">Back to all issues</Link>
       {id && <IssueEditor key={id} id={id} />}
+     
     </section>
   )
 }

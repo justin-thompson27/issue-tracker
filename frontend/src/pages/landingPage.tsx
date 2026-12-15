@@ -54,11 +54,11 @@ const [sampleStatuses, setSampleStatuses] = useState<Record<string, Status>>({
 
   return (
     <section className="mx-auto flex max-w-7xl flex-col items-start gap-4 px-4 pt-8" >
-      <h1 className="self-center font-semibold text-6xl pb-6">Truest Issues</h1>
-      <h1 className="text-lg font-semibold max-w-xl ">Let's Catch all the bugs to reach our truest potential!</h1>
-      <h3>Our job is to help you catch all the bugs in your software and manage them properly.</h3>
+      <h1 className="self-center font-semibold text-6xl pb-6 text-fuchsia-500">Truest Issues</h1>
+      <h1 className="text-lg font-semibold max-w-xl text-white ">Let's Catch all the bugs to reach our truest potential!</h1>
+      <h3 className='text-white '>Our job is to help you catch all the bugs in your software and manage them properly.</h3>
       <div className="w-full py-6 flex flex-col items-center max-w-7xl"> 
-      <h1 className="self-center font-semibold text-4xl pb-6">Sample Cards</h1>
+      <h1 className="self-center font-semibold text-4xl pb-6 text-fuchsia-500 ">Sample Cards</h1>
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 w-full">
   {sampleIssues.map((issue) => (
     <Card key={issue._id} className="w-full bg-[#a39bd3]">
@@ -115,11 +115,11 @@ const [sampleStatuses, setSampleStatuses] = useState<Record<string, Status>>({
 </div>
     </div>
     <div  className="w-full py-6 flex flex-col items-center max-w-7xl " >
-      <h1 className='self-center font-semibold text-4xl pb-6'> How it Works </h1>
-      <p className='text-lg'> Our cards display issues with a title , their status being open , in-progress or closed. A priority of low or medium or high. A dropdown to change the status. The author who reported the issue. Lastly a logged in user can view the card's information and edit cards they are assigned to. A manager has the ability to delete issues. Each Role has different interactions with the cards. A person with no role can only view the cards</p>
+      <h1 className='self-center font-semibold text-4xl pb-6 text-fuchsia-500  italic'> How it Works </h1>
+      <p className='text-lg  text-white '> Our cards display issues with a title , their status being open , in-progress or closed. A priority of low or medium or high. A dropdown to change the status. The author who reported the issue. Lastly a logged in user can view the card's information and edit cards they are assigned to. A manager has the ability to delete issues. Each Role has different interactions with the cards. A person with no role can only view the cards.</p>
     </div>
    <div className="w-full py-6 flex flex-col items-center max-w-7xl">
-  <h1 className="font-semibold text-4xl pb-6">
+  <h1 className="font-semibold text-4xl pb-6 text-fuchsia-500">
     Different roles
   </h1>
 

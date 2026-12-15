@@ -7,6 +7,11 @@ export const triageInputSchema = z.object({
   description: z.string().min(1, "Description is required").max(1500),
 });
  
+
+export const triageTitleSchema = z.object({
+  title: z.string().min(1).max(80),
+  reason: z.string().min(1).max(120),
+});
 // What the assistant must send back.
 // If the model's answer does not fit this shape, it is thrown away.
 export const triageSuggestionSchema = z.object({
@@ -23,3 +28,4 @@ export const triageSuggestionSchema = z.object({
  
 export type TriageInput = z.infer<typeof triageInputSchema>;
 export type TriageSuggestion = z.infer<typeof triageSuggestionSchema>;
+export type TriageTitleSuggestion = z.infer<typeof triageTitleSchema>;

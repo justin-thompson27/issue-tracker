@@ -60,8 +60,8 @@ export function SignInPage() {
   }
  
   return (
-    <section className="mx-auto flex max-w-sm flex-col gap-4 ">
-      <h2 className="text-lg font-semibold">Sign in</h2>
+    <section className="mx-auto flex max-w-sm flex-col gap-4 border-2 rounded-3xl p-4 border-black my-24">
+      <h2 className="text-3xl font-semibold text-center py-3">Sign in</h2>
       {linkProblem && (
         <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
           {linkProblem}
@@ -77,7 +77,7 @@ export function SignInPage() {
                 <FieldLabel htmlFor="sign-in-email" className="font-medium text-white">
                   Email
                 </FieldLabel>
-                <Input {...field} id="sign-in-email" type="email" className="border border-black"  autoComplete="email" aria-invalid={fieldState.invalid} />
+                <Input {...field} id="sign-in-email" type="email" className="border-2 border-black"  autoComplete="email" aria-invalid={fieldState.invalid} />
                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
@@ -90,7 +90,7 @@ export function SignInPage() {
                 <FieldLabel htmlFor="sign-in-password" className="font-medium text-white">
                   Password
                 </FieldLabel>
-                <Input {...field} id="sign-in-password" type="password" className="border border-black" autoComplete="current-password" aria-invalid={fieldState.invalid} />
+                <Input {...field} id="sign-in-password" type="password" className="border-2 border-black" autoComplete="current-password" aria-invalid={fieldState.invalid} />
                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
@@ -103,7 +103,7 @@ export function SignInPage() {
           </Button>
         </FieldGroup>
       </form>
-      <Button type="button"  onClick={onGoogle}  className="text-white border border-black hover:bg-accent">
+      <Button type="button"  onClick={onGoogle}  className="bg-[oklch(0.324_0.187_302.5)] text-white border border-black hover:bg-accent bg-fuchsia-400 ">
         Sign in with Google
       </Button>
     </section>

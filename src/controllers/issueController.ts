@@ -7,6 +7,8 @@ import { randomUUID } from "crypto";
 import { error } from "console";
 import { text } from "stream/consumers";
 import { title } from "process";
+import { triageTitleIssue} from "../agent/titleRewrite.js";
+
 
 function parseId(req: Request , res : Response ) : ObjectId | undefined{
 
@@ -485,3 +487,23 @@ export async function getTimeLogSummary(
   }
 }
 
+
+export async function generateIssueTitleController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    const suggestion = await triageTitleIssue(
+      req.params.id as string
+    );
+
+    return res.status(200).json(suggestion);
+  } catch (err) {
+    if (err instanceof Error && err.message === "Issue not found") {
+      return res.status(404).json({ error: "Issue not found" });
+    }
+
+    next(err);
+  }
+}

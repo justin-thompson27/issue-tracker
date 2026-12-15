@@ -4,8 +4,10 @@ import type {  Issue , Status  } from './types'
 import type { CombinedExtendedUser , EmployeeStatus, } from '../../src/schema/userSchemas'
 import {  combinedUserRefSchema} from '../../src/schema/userSchemas'
 import type { CreateIssueInput } from './schemas/issueForm'
-
-
+import {
+  triageTitleSchema,
+  type TriageTitleSuggestion,
+} from './schemas/triageSchemas.ts'
 
 type FieldProblem = { path: string; message: string }
  
@@ -104,6 +106,15 @@ export function setUserStatus(id: string, employeeStatus: EmployeeStatus): Promi
   )
 }
 
+export function generateIssueTitle(
+  id: string
+): Promise<TriageTitleSuggestion> {
+  return getJson<TriageTitleSuggestion>(
+    `/issues/${id}/generate-title`,
+    triageTitleSchema,
+    withBody('POST', {})
+  )
+}
 /*  export function setUserStatus(id: string, status: EmployeeStatus): Promise<CombinedExtendedUser> {
   return getJson<CombinedExtendedUser>(`/users/${id}/employee-status`, combinedUserRefSchema as z.ZodType<CombinedExtendedUser>, withBody('PATCH', { status })) //returns a new json body with the edited status
 }

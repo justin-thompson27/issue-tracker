@@ -49,13 +49,17 @@ function Layout() {
 
       <div className="relative flex-1">
         <div
-          className="absolute inset-0 opacity-30 bg-no-repeat bg-fixed bg-right-bottom bg-[length:300px]"
-          style={{ backgroundImage: `url(${bg})` }}
+          className="absolute inset-0 opacity-30 bg-no-repeat bg-fixed bg-[length:300px]"
+          style={{ backgroundImage: `url(${bg})`,  backgroundPosition: 'right 0 bottom 80px' }}
+          
           aria-hidden="true"
         />
-        <main className="relative mx-auto max-w-6xl p-4">
+        <main className="relative mx-auto max-w-6xl p-4 flex-1 pb-24">
           <Outlet />
         </main>
+        <footer className="w-full mt-1 bg-purple-900 text-white border border-black p-4 text-center fixed bottom-0 left-0  z-50">
+          <p>© 2026 Truest Issues. All rights reserved.</p>
+        </footer>
       </div>
 
       <Toaster />
@@ -143,7 +147,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/welcome" element={<LandingPage />} />
+        <Route path="/wecolme" element ={<LandingPage />} />
         <Route path="sign-in" element={<SignInPage />} />
         <Route element={<RequireAuth />}>
           <Route index element={<ListRoute />} />
