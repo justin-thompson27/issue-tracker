@@ -3,9 +3,8 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
-import type { Issue, Status } from '../types'
+import type {  Status } from '../types'
 import {priorityBadge} from "@/components/IssueCard"
-import { string } from 'zod'
 import { roleNames, rolePermissions } from '../../../src/permissions'
 type SampleIssue = {
   _id: string
