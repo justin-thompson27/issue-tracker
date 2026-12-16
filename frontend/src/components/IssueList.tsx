@@ -6,7 +6,7 @@ import type { CombinedExtendedUser } from '../../../src/schema/userSchemas'
 
 type IssueListProps = {
   issues: Issue[]
-  users: CombinedExtendedUser[]
+  users?: CombinedExtendedUser[]
   onAssign?: (id:string, user: string) => void 
   onSelect?: (id: string) => void
   onStatusChange?: (id: string, status: Status) => void
@@ -19,7 +19,7 @@ function isStatusFilter(value: string): value is StatusFilter {
   return filters.some((f) => f === value)
 }
  
-export function IssueList({ issues, users, onAssign,  onSelect, onStatusChange, onDelete }: IssueListProps) {
+export function IssueList({ issues, users =[], onAssign,  onSelect, onStatusChange, onDelete }: IssueListProps) {
   const [filter, setFilter] = useState<StatusFilter>('all')
  
   function handleFilterChange(e: React.ChangeEvent<HTMLSelectElement>) {

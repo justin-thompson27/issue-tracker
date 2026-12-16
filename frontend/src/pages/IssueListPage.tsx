@@ -34,7 +34,7 @@ export function IssueListPage({
   canCreate = true,
   canChangeStatus = true,
   canDelete = true,
-  canAssign =true
+  canAssign =false
 }: IssueListPageProps) {
 
   const [state, setState] = useState<LoadState>({ kind: 'loading' })
@@ -45,7 +45,9 @@ export function IssueListPage({
     const load = async () => {
       try {
         const issues = await listIssues()  //lists issues that have been parse to the schema and returns an array of issues if they all pass the schema check otherwise it will throw an error
-        const users = await listUsers()
+        const needsUsers = canAssign || issues.some((i) => i.assignedTo)
+        const users = needsUsers ? await listUsers().catch(() => []) : []//if users fails it crates an empty list
+          
         if (!ignore) setState({ kind: 'loaded', issues , users }) //if ignore is false  then the state will be set to loaded and loaded takes an array of issues as a parameter 
       } catch (err) {
         if (ignore) return
@@ -61,7 +63,7 @@ export function IssueListPage({
     return () => {
       ignore = true
     } // once this it set to true the code in load will stop before it can set the state to loaded or error because the component has been unmounted 
-  }, [onUnauthorized]) //since the array is empty this effect will only run once when the component is mounted and not again when it is updated or unmounts (is removed from the screen).
+  }, [onUnauthorized, canAssign]) //since the array is empty this effect will only run once when the component is mounted and not again when it is updated or unmounts (is removed from the screen).
  
  
   function replaceIssues(change: (issues: Issue[]) => Issue[]) {
