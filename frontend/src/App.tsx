@@ -151,7 +151,7 @@ export default function App() {
         <Route index element ={<LandingPage />} />
         <Route path="sign-in" element={<SignInPage />} />
         <Route element={<RequireAuth />}>
-          <Route path='issues' element={<ListRoute />} />
+          <Route index path='issues' element={<ListRoute />} />
           <Route path="edit/:id" element={<IssueEditPage />} />
           <Route path="search" element={<SearchRoute />} />
            <Route path="dashboard" element={<DashboardRoute />} />

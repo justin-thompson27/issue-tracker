@@ -34,7 +34,7 @@ export function IssueListPage({
   canCreate = true,
   canChangeStatus = true,
   canDelete = true,
-  canAssign =false
+  canAssign =true
 }: IssueListPageProps) {
 
   const [state, setState] = useState<LoadState>({ kind: 'loading' })

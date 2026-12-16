@@ -32,10 +32,11 @@ export function SignInPage() {
     defaultValues: { email: '', password: '' },
   })
  
-  const from =
+  
+    const from =
     typeof location.state === 'object' && location.state !== null && 'from' in location.state && typeof location.state.from === 'string'
-      ? location.state.from
-      : '/issues'
+    ? location.state.from
+    : '/' 
   const linkProblem = describeProblem(params.get('error'))
  
   async function onValid(values: SignInValues) {
