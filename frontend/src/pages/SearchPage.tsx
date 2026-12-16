@@ -8,7 +8,7 @@ import { ApiError, searchIssues } from '../api'
 import { IssueCard } from '../components/IssueCard'
 import { priorityOrAny, sortOrNewest, statusOrAny } from '../searchParams'
 import type { Issue, Priority, Status } from '../types'
-import type { CombinedExtendedUser } from '../../../src/schema/userSchemas'
+
  
 export const PAGE_SIZE = 5
  
