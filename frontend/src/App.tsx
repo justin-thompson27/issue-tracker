@@ -147,7 +147,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/wecolme" element ={<LandingPage />} />
+        <Route path="/welcome" element ={<LandingPage />} />
         <Route path="sign-in" element={<SignInPage />} />
         <Route element={<RequireAuth />}>
           <Route index element={<ListRoute />} />
