@@ -8,6 +8,7 @@ import { ApiError, searchIssues } from '../api'
 import { IssueCard } from '../components/IssueCard'
 import { priorityOrAny, sortOrNewest, statusOrAny } from '../searchParams'
 import type { Issue, Priority, Status } from '../types'
+import type { CombinedExtendedUser } from '../../../src/schema/userSchemas'
  
 export const PAGE_SIZE = 5
  
@@ -54,12 +55,14 @@ type SearchResultsProps = {
   onPage: (page: number) => void
   onSelect?: (id: string) => void
   onUnauthorized?: () => void
+  /* onAssign?: (id:string, user: string) => void  */
+  /* users: CombinedExtendedUser[] */
 }
  
 // The page gives this component a key made from the whole address, so every new
 // address starts a fresh one that begins as loading. The old one is thrown away,
 // and its cleanup makes it ignore its late answer.
-function SearchResults({ q, status, priority, sort, page, onPage, onSelect, onUnauthorized }: SearchResultsProps) {
+function SearchResults({ /*  users , */ q, status, priority, sort, page, onPage, onSelect, onUnauthorized /* , onAssign */ }: SearchResultsProps) {
   const [state, setState] = useState<LoadState>({ kind: 'loading' })
  
   useEffect(() => {
@@ -111,7 +114,7 @@ function SearchResults({ q, status, priority, sort, page, onPage, onSelect, onUn
         <ul className="grid gap-4 sm:grid-cols-2  ">
           {state.issues.map((issue) => (
             <li key={issue._id}>
-              <IssueCard issue={issue} onSelect={onSelect} />
+              <IssueCard issue={issue} onSelect={onSelect} /* users={users} onAssign={onAssign} */ />
             </li>
           ))}
         </ul>
@@ -204,6 +207,8 @@ export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
         onPage={(nextPage) => change({ page: String(nextPage) }, true)}
         onSelect={onSelect}
         onUnauthorized={onUnauthorized}
+       /*  onAssign={}
+        users={Users} */
       />
     </section>
   )

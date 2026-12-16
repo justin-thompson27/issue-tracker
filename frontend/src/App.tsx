@@ -91,6 +91,7 @@ function ListRoute() {
         // API decides, and its message is shown if it says no.
         canChangeStatus={hasRole(role)}
         canDelete={can(role, 'issue:delete')}
+        canAssign={can(role, 'issue:assign')}
       />
     </>
   )

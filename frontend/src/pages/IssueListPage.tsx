@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
-import { ApiError, createIssue, deleteIssue, listIssues, setStatus } from '../api'
+import { ApiError, assignIssue, createIssue, deleteIssue, listIssues, listUsers, setStatus } from '../api'
 import type { IssueDraft } from '../api'
 import { AddIssueForm } from '../components/AddIssueForm'
 import { IssueList } from '../components/IssueList'
 import { notify } from '../lib/notify.ts'
 import type { Issue, Status } from '../types'
+import type { CombinedExtendedUser } from '../../../src/schema/userSchemas.ts'
 
 type LoadState =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
-  | { kind: 'loaded'; issues: Issue[] }
+  | { kind: 'loaded'; issues: Issue[] , users: CombinedExtendedUser[] }
  
 const alertClass = 'rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive'
  
@@ -23,6 +24,7 @@ type IssueListPageProps = {
   canCreate?: boolean
   canChangeStatus?: boolean
   canDelete?: boolean
+  canAssign? : boolean
 }
 
  //A "page" in this project is the component a route draws, and it owns the loading of its own data. It lives in src/pages. The card and the list are pieces: they live in src/components, stay simple, and only draw what they are handed 
@@ -32,6 +34,7 @@ export function IssueListPage({
   canCreate = true,
   canChangeStatus = true,
   canDelete = true,
+  canAssign =true
 }: IssueListPageProps) {
 
   const [state, setState] = useState<LoadState>({ kind: 'loading' })
@@ -42,7 +45,8 @@ export function IssueListPage({
     const load = async () => {
       try {
         const issues = await listIssues()  //lists issues that have been parse to the schema and returns an array of issues if they all pass the schema check otherwise it will throw an error
-        if (!ignore) setState({ kind: 'loaded', issues }) //if ignore is false  then the state will be set to loaded and loaded takes an array of issues as a parameter 
+        const users = await listUsers()
+        if (!ignore) setState({ kind: 'loaded', issues , users }) //if ignore is false  then the state will be set to loaded and loaded takes an array of issues as a parameter 
       } catch (err) {
         if (ignore) return
          if (err instanceof ApiError && err.status === 401 && onUnauthorized) {
@@ -62,7 +66,10 @@ export function IssueListPage({
  
   function replaceIssues(change: (issues: Issue[]) => Issue[]) {
     setState((current) =>
-      current.kind === 'loaded' ? { kind: 'loaded', issues: change(current.issues) } : current,
+      current.kind === 'loaded' ? {
+      ...current,
+      issues: change(current.issues)
+    } : current,
     )
   }
  
@@ -93,6 +100,48 @@ export function IssueListPage({
     }
   }
 
+
+async function handleAssign(id: string, userId: string) {
+  setActionError(null)
+
+  try {
+    // Send the assignment request to the backend
+   
+
+    // Find the selected user in the loaded users array
+    const user = state.kind === 'loaded'
+      ? state.users.find((u) => u.userId === userId)
+      : undefined
+
+
+      if (user) {
+        await assignIssue(id, user.userId , user.fullName )
+      }
+       
+    if (!user) {
+      throw new Error('Could not find the selected user')
+    }
+
+    // Update the issue in React state
+    replaceIssues((issues) =>
+      issues.map((i) =>
+        i._id === id
+          ? {
+              ...i,
+              assignedTo: {
+                userId: user.userId,
+                fullName: user.fullName,
+              },
+            }
+          : i
+      )
+    )
+    notify('Issue Assigned')
+  } catch (err) {
+    failAction(err)
+  }
+}
+
  
    async function handleDelete(id: string) {
     setActionError(null)
@@ -104,7 +153,7 @@ export function IssueListPage({
       failAction(err)
     }
   }
- 
+  
 
  
   if (state.kind === 'loading') return <p role="status" className="text-sm text-muted-foreground">Loading issues…</p>
@@ -119,9 +168,11 @@ export function IssueListPage({
       ) : (
         <IssueList
           issues={state.issues}
+          users={state.users}
           onSelect={onSelect}
           onStatusChange={canChangeStatus ? handleStatusChange : undefined}
           onDelete={canDelete ? handleDelete : undefined}
+          onAssign={canAssign ? handleAssign: undefined}
         />
       )}
     </div>

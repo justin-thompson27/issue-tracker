@@ -98,6 +98,7 @@ function IssueEditor({ id }: { id: string }) {
     <p>{suggestion.reason}</p>
 
     <button
+    className='border-2 border-black rounded-lg py-1 px-2 bg-primary text-white my-1 '
       type="button"
       onClick={() => setSuggestion(null)}>
       Dismiss

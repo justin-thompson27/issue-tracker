@@ -98,6 +98,11 @@ export async function deleteIssue(id: string): Promise<void> {
 }
 
 
+export async function assignIssue(issueId: string,  userId: string , fullName: string): Promise<void> {
+  await send( `/issues/${issueId}/assign`, withBody('PATCH', { userId , fullName })
+  )
+}
+
 export function setUserStatus(id: string, employeeStatus: EmployeeStatus): Promise<CombinedExtendedUser> {
   return getJson(
     `/users/${id}/employee-status`,

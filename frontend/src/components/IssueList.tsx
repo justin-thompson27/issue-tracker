@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import type { Issue, Status, StatusFilter } from '../types'
 import { IssueCard } from './IssueCard'
- 
+import type { CombinedExtendedUser } from '../../../src/schema/userSchemas'
+
 type IssueListProps = {
   issues: Issue[]
+  users: CombinedExtendedUser[]
+  onAssign?: (id:string, user: string) => void 
   onSelect?: (id: string) => void
   onStatusChange?: (id: string, status: Status) => void
   onDelete?: (id: string) => void
@@ -16,7 +19,7 @@ function isStatusFilter(value: string): value is StatusFilter {
   return filters.some((f) => f === value)
 }
  
-export function IssueList({ issues, onSelect, onStatusChange, onDelete }: IssueListProps) {
+export function IssueList({ issues, users, onAssign,  onSelect, onStatusChange, onDelete }: IssueListProps) {
   const [filter, setFilter] = useState<StatusFilter>('all')
  
   function handleFilterChange(e: React.ChangeEvent<HTMLSelectElement>) {
@@ -49,10 +52,12 @@ export function IssueList({ issues, onSelect, onStatusChange, onDelete }: IssueL
           {shown.map((issue) => (
             <li key={issue._id}>
               <IssueCard
+                users={users}
                 issue={issue}
                 onSelect={onSelect}
                 onStatusChange={onStatusChange}
                 onDelete={onDelete}
+                onAssign={onAssign}
               />
             </li>
           ))}
