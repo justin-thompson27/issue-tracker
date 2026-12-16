@@ -12,6 +12,8 @@ type SampleIssue = {
   status: Status
   priority: "low" | "medium" | "high"
   author: string
+  assigned: string
+  
 }
 
 
@@ -23,6 +25,7 @@ const sampleIssues: SampleIssue[]  = [
     status: "open",
     priority: "low" ,
     author: "User 1",
+    assigned: "User 3"
   },
   {
     _id: "sample-2",
@@ -30,6 +33,7 @@ const sampleIssues: SampleIssue[]  = [
     status: "in-progress",
     priority: "medium",
     author: "User 2",
+    assigned: "User 1"
   },
   {
     _id: "sample-3",
@@ -37,6 +41,7 @@ const sampleIssues: SampleIssue[]  = [
     status: "closed",
     priority: "high",
     author: "User 3",
+    assigned: "User 1"
   },
 ]
 
@@ -48,6 +53,8 @@ const [sampleStatuses, setSampleStatuses] = useState<Record<string, Status>>({
   "sample-2": "in-progress",
   "sample-3": "closed",
 })
+
+const [sampleAssignee, setSampleAssignee] = useState('User 1')
  
  
 
@@ -62,7 +69,9 @@ const [sampleStatuses, setSampleStatuses] = useState<Record<string, Status>>({
   {sampleIssues.map((issue) => (
     <Card key={issue._id} className="w-full bg-[#a39bd3]">
       <CardContent className="my-2 flex flex-col gap-3">
-
+        {issue._id === 'sample-3' && (
+        <Badge className="self-center p-2 bg-blue-600 ">Manager view</Badge>
+        )}
         <h3 className="text-base font-medium">
           {issue.title}
         </h3>
@@ -72,46 +81,69 @@ const [sampleStatuses, setSampleStatuses] = useState<Record<string, Status>>({
           <Badge variant={priorityBadge[issue.priority]}>Priority: {issue.priority}</Badge>
         </div>
 
-        <label className="flex items-center gap-2 text-sm">
-          Status:
+      
+        <div className='text-sm italic '>
+            <p className=" text-zinc-800 ">
+            Reported by {issue.author}
+            </p>
+            <p className='text-fuchsia-800 '>
+            Assigned to {issue._id === 'sample-3' ? sampleAssignee : issue.assigned}
+             </p>
 
-          <NativeSelect
-            size="sm"
-            value={sampleStatuses[issue._id]}
-           onChange={(e) => {
-            const newStatus = e.target.value
+        </div>
+     
 
-            if (
-              newStatus === "open" ||
-              newStatus === "in-progress" ||
-              newStatus === "closed"
-            ) 
-            {
-              setSampleStatuses((previousStatuses) => ({
-                ...previousStatuses,
-                [issue._id]: newStatus,
-              }))
+       <div className="flex items-center justify-between">
+          <Button type="button" variant="outline" size="sm" className="hover:bg-accent border border-black text-fuchsia-500 hover:text-fuchsia-600">
+            View
+          </Button>
+          {issue._id === 'sample-3' && (
+            <Button type="button" variant="ghost" size="sm" className="border border-black bg-white text-red-800 hover:bg-red-100 hover:text-red-900">
+              Delete
+            </Button>
+          )}
+      </div>
+
+        <div className={`grid gap-4 border-t border-black/20 pt-4 text-sm ${issue._id === 'sample-3' ? 'grid-cols-2' : 'grid-cols-1'}`}>
+  {issue._id === 'sample-3' && (
+    <label className="flex flex-col gap-1.5 font-medium text-purple-600 [&>div]:w-full">
+      Assignee
+      <NativeSelect
+        size="sm"
+        className="w-full border-black"
+        value={sampleAssignee}
+        onChange={(e) => setSampleAssignee(e.target.value)}
+      >
+        <NativeSelectOption value="User 1">User 1</NativeSelectOption>
+        <NativeSelectOption value="User 2">User 2</NativeSelectOption>
+        <NativeSelectOption value="User 3">User 3</NativeSelectOption>
+      </NativeSelect>
+    </label>
+  )}
+
+      <label className="flex flex-col gap-1.5 font-medium text-fuchsia-600 w-full">
+        Status
+        <NativeSelect
+          size="sm"
+          className="w-full border-black"
+          value={sampleStatuses[issue._id]}
+          onChange={(e) => {
+            const next = e.target.value
+            if (next === 'open' || next === 'in-progress' || next === 'closed') {
+              setSampleStatuses((prev) => ({ ...prev, [issue._id]: next }))
             }
           }}
-          >
-            <NativeSelectOption value="open">Open</NativeSelectOption>
-            <NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
-            <NativeSelectOption value="closed">Closed</NativeSelectOption>
-          </NativeSelect>
-        </label>
-
-        <p className="text-sm text-zinc-800 italic">
-          Reported by {issue.author}
-        </p>
-
-        <Button type="button" variant="outline" size="sm">
-          View
-        </Button>
-
-      </CardContent>
-    </Card>
-  ))}
-</div>
+        >
+          <NativeSelectOption value="open">Open</NativeSelectOption>
+          <NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
+          <NativeSelectOption value="closed">Closed</NativeSelectOption>
+        </NativeSelect>
+      </label>
+    </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
     </div>
     <div  className="w-full py-6 flex flex-col items-center max-w-7xl " >
       <h1 className='self-center font-semibold text-4xl pb-6 text-fuchsia-500  italic'> How it Works </h1>

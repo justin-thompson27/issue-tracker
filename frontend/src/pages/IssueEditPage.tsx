@@ -92,10 +92,9 @@ function IssueEditor({ id }: { id: string }) {
     )}
 
    {suggestion && (
-  <div className='text-fuchsia-500 italic '>
-    <h3>Suggested title</h3>
-    <p>{suggestion.title}</p>
-    <p>{suggestion.reason}</p>
+  <div className='text-fuchsia-500'>
+    <p  className='py-2 '> Suggested title: <span className='font-medium'>{suggestion.title}</span></p>
+    <p className='italic'>{suggestion.reason}</p>
 
     <button
     className='border-2 border-black rounded-lg py-1 px-2 bg-primary text-white my-1 '

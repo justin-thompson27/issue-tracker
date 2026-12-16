@@ -55,8 +55,7 @@ type SearchResultsProps = {
   onPage: (page: number) => void
   onSelect?: (id: string) => void
   onUnauthorized?: () => void
-  /* onAssign?: (id:string, user: string) => void  */
-  /* users: CombinedExtendedUser[] */
+
 }
  
 // The page gives this component a key made from the whole address, so every new
@@ -114,7 +113,7 @@ function SearchResults({ /*  users , */ q, status, priority, sort, page, onPage,
         <ul className="grid gap-4 sm:grid-cols-2  ">
           {state.issues.map((issue) => (
             <li key={issue._id}>
-              <IssueCard issue={issue} onSelect={onSelect} /* users={users} onAssign={onAssign} */ />
+              <IssueCard issue={issue} onSelect={onSelect} />
             </li>
           ))}
         </ul>
@@ -207,8 +206,7 @@ export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
         onPage={(nextPage) => change({ page: String(nextPage) }, true)}
         onSelect={onSelect}
         onUnauthorized={onUnauthorized}
-       /*  onAssign={}
-        users={Users} */
+ 
       />
     </section>
   )

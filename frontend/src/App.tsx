@@ -24,7 +24,7 @@ import gengarDisappearingLegs from '@/assets/gengarDisappearingLegs.gif'
 
 
 const backgrounds: Record<string, string> = {
-  '/': gengarSideToSide,
+  '/issues': gengarSideToSide,
   '/search': sableye,
   '/dashboard': chadleure,
   '/board': cerludge,
@@ -148,10 +148,10 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/welcome" element ={<LandingPage />} />
+        <Route index element ={<LandingPage />} />
         <Route path="sign-in" element={<SignInPage />} />
         <Route element={<RequireAuth />}>
-          <Route index element={<ListRoute />} />
+          <Route path='issues' element={<ListRoute />} />
           <Route path="edit/:id" element={<IssueEditPage />} />
           <Route path="search" element={<SearchRoute />} />
            <Route path="dashboard" element={<DashboardRoute />} />
