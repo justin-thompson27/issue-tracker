@@ -45,8 +45,21 @@ async function send(path: string, init?: RequestInit): Promise<Response> {
 
 //init? is Optional request configuration, such as method, headers, or body.
 async function getJson<T>(path: string, schema: z.ZodType<T>, init?: RequestInit): Promise<T> { // T is a basic type that accepts any data type
-  const res = await send(path, init) //sends request to the server and waits for the response and then checks the body of the json against the schema given as a arguement 
+  const res = await send(path, init)
+  
+
+  const body: unknown = await res.json()
+  const result = schema.safeParse(body)
+   if (!result.success) {
+    console.log('BAD RESPONSE FROM', path, body)
+    console.log('ZOD ISSUES:', JSON.stringify(result.error.issues, null, 2))
+    throw result.error
+  }
+  //sends request to the server and waits for the response and then checks the body of the json against the schema given as a arguement 
   return schema.parse(await res.json()) //throws an error if the body is wrong because this isn't safe parse otherwise it returns the json body
+
+ 
+
 }
  
 
