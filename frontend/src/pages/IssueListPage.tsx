@@ -174,7 +174,8 @@ async function handleAssign(id: string, userId: string) {
           onSelect={onSelect}
           onStatusChange={canChangeStatus ? handleStatusChange : undefined}
           onDelete={canDelete ? handleDelete : undefined}
-          onAssign={canAssign ? handleAssign: undefined}
+          onAssign={handleAssign}
+          canAssign={canAssign}
         />
       )}
     </div>

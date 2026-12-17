@@ -1,66 +1,3 @@
-/* import { useState } from 'react'
-import type { Issue, Status } from '../types'
- 
-type IssueCardProps = {
-  issue: Issue
-  onSelect?: (id: string) => void
-  onStatusChange?: (id: string, status: Status) => void
-  onDelete?: (id: string) => void
-}
- 
-export function IssueCard({ issue, onSelect, onStatusChange, onDelete }: IssueCardProps) {
-  const [confirming, setConfirming] = useState(false)
- 
-  return (
-    <article>
-      <h3>{issue.title}</h3>
-      <p>{issue.status}</p>
-      <p>Priority: {issue.priority}</p>
-      <p>Reported by {issue.author.fullName}</p>
-      {onSelect && (
-        <button type="button" onClick={() => onSelect(issue._id)}>
-          View
-        </button>
-      )}
-      {onStatusChange && (
-        <label>
-          Status
-          <select
-            value={issue.status}
-            onChange={(e) => {
-              const parsed = e.target.value
-              if (parsed === 'open' || parsed === 'in-progress' || parsed === 'closed') {
-                onStatusChange(issue._id, parsed)
-              }
-            }}
-          >
-            <option value="open">open</option>
-            <option value="in-progress">in-progress</option>
-            <option value="closed">closed</option>
-          </select>
-        </label>
-      )}
-      {onDelete && !confirming && (
-        <button type="button" onClick={() => setConfirming(true)}>
-          Delete
-        </button>
-      )}
-      {onDelete && confirming && (
-        <span>
-          <span>Delete this issue?</span>
-          <button type="button" onClick={() => onDelete(issue._id)}>
-            Yes, delete
-          </button>
-          <button type="button" onClick={() => setConfirming(false)}>
-            Cancel
-          </button>
-        </span>
-      )}
-    </article>
-  )
-}
- */
-
 
 import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
@@ -69,7 +6,8 @@ import { Card, CardContent } from '@/components/ui/card'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import type { Issue, Status } from '../types'
 import type { CombinedExtendedUser } from '../../../src/schema/userSchemas'
- 
+import { useAuth } from '../auth/AuthContext'
+import { assignableRoles } from '../../../src/permissions'
 type IssueCardProps = {
   issue: Issue
   users? : CombinedExtendedUser[]
@@ -77,6 +15,7 @@ type IssueCardProps = {
   onStatusChange?: (id: string, status: Status) => void
   onDelete?: (id: string) => void
   onAssign?: (id:string, user: string) => void 
+  canAssign?: boolean
 }
  
 export const priorityBadge = {
@@ -85,9 +24,18 @@ export const priorityBadge = {
   high: 'destructive',
 } as const
  
-export function IssueCard({ users ,issue, onSelect, onStatusChange, onDelete , onAssign }: IssueCardProps) {
+export function IssueCard({ users ,issue, onSelect, onStatusChange, onDelete , onAssign ,canAssign }: IssueCardProps) {
   const [confirming, setConfirming] = useState(false)
- 
+
+  const auth = useAuth()
+  const isAssignee = auth.status === 'signed-in' && issue.assignedTo?.userId === auth.user.id
+  const showAssign = canAssign || isAssignee
+
+  const assignableUsers = (users ?? []).filter(
+  (user) =>
+    assignableRoles.some((role) => role === user.role) ||
+    user.userId === issue.assignedTo?.userId
+  )
   return (
     <article>
       <Card className="bg-[#a39bd3]">
@@ -130,7 +78,7 @@ export function IssueCard({ users ,issue, onSelect, onStatusChange, onDelete , o
 
           <div className="grid grid-cols-1 gap-4 border-t border-black/20 pt-4 sm:grid-cols-2">
            
-            {onAssign && (  
+            {onAssign && showAssign &&(  
               <label className=" text-purple-600 flex flex-col gap-1.5 text-sm font-medium w-full">
                 Assignee
                 <NativeSelect  className=" w-full border-black"              
@@ -147,11 +95,11 @@ export function IssueCard({ users ,issue, onSelect, onStatusChange, onDelete , o
                   {!issue.assignedTo && (
                   <NativeSelectOption value="" disabled>Unassigned</NativeSelectOption>
                   )}
-                     {users?.map((user) => (
-                  <NativeSelectOption  key={user.userId} value={user.userId}>
+                   {assignableUsers.map((user) => (
+                  <NativeSelectOption key={user.userId} value={user.userId}>
                     {user.fullName}
                   </NativeSelectOption>
-              ))}
+                ))}
                 </NativeSelect>
               </label>
               )}

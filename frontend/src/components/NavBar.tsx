@@ -25,7 +25,7 @@ export function NavBar() {
   return (
     <nav aria-label="Main" className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4 text-fuchsia-500 ">
       {auth.status === 'signed-in' && (
-        <NavLink to="/issues" end className={linkClass}>
+        <NavLink to="/" end className={linkClass}>
           <span className="text-fuchsia-500">Issues</span>
         </NavLink>
       )}

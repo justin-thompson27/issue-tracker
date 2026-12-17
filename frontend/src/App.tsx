@@ -148,13 +148,13 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element ={<LandingPage />} />
+        <Route path="welcome" element={<LandingPage />} />
         <Route path="sign-in" element={<SignInPage />} />
         <Route element={<RequireAuth />}>
-          <Route index path='issues' element={<ListRoute />} />
+          <Route index element={<ListRoute />} />
           <Route path="edit/:id" element={<IssueEditPage />} />
           <Route path="search" element={<SearchRoute />} />
-           <Route path="dashboard" element={<DashboardRoute />} />
+          <Route path="dashboard" element={<DashboardRoute />} />
           <Route path="board" element={<BoardRoute />} />
           <Route path="manage-users" element={<ListUserRoute />} />
         </Route>
